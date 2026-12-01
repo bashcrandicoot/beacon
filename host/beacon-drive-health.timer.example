@@ -1,0 +1,12 @@
+[Unit]
+Description=Collect Beacon drive-health every 12 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=12min
+AccuracySec=1min
+Persistent=true
+Unit=beacon-drive-health.service
+
+[Install]
+WantedBy=timers.target

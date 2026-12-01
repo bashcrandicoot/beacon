@@ -1,0 +1,19 @@
+# Install on the host (not in the container). Adjust paths, then:
+#   sudo cp host/beacon-drive-health.service.example /etc/systemd/system/beacon-drive-health.service
+#   sudo cp host/beacon-drive-health.timer.example /etc/systemd/system/beacon-drive-health.timer
+#   sudo systemctl enable --now beacon-drive-health.timer
+[Unit]
+Description=Beacon drive-health snapshot (read-only smartctl and df)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+# The collector never issues SMART self-tests and uses `smartctl -n standby`.
+# Add archive or external mount prefixes to BEACON_DRIVE_DENY (colon-separated).
+Environment=BEACON_DRIVE_DENY=/run/media:/media
+ExecStart=/usr/bin/python3 /opt/beacon/host/beacon-drive-health.py --output /var/lib/beacon/drive-health.json
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

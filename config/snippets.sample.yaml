@@ -1,0 +1,85 @@
+- id: ssh-host
+  title: SSH to host
+  tag: ssh
+  body: ssh user@host
+  lang: bash
+- id: docker-up
+  title: Start containers
+  tag: docker
+  body: docker compose up -d
+  lang: bash
+- id: docker-down
+  title: Stop containers
+  tag: docker
+  body: docker compose down
+  lang: bash
+- id: docker-logs
+  title: Tail container logs
+  tag: logs
+  body: docker compose logs -f --tail=100
+  lang: bash
+- id: docker-update
+  title: Pull and update containers
+  tag: docker
+  body: docker compose pull && docker compose up -d
+  lang: bash
+- id: docker-ps
+  title: List containers
+  tag: docker
+  body: docker ps --format 'table {{.Names}}\t{{.Status}}'
+  lang: bash
+- id: systemctl-status
+  title: Check service status
+  tag: systemd
+  body: systemctl --user status <unit>
+  lang: bash
+- id: systemctl-restart
+  title: Restart service
+  tag: systemd
+  body: systemctl --user restart <unit>
+  lang: bash
+- id: journalctl-user
+  title: Follow user journal logs
+  tag: logs
+  body: journalctl --user -u <unit> -f
+  lang: bash
+- id: journalctl-system
+  title: Follow system journal logs
+  tag: logs
+  body: sudo journalctl -u <unit> -n 200 --no-pager
+  lang: bash
+- id: tailscale-status
+  title: Tailscale status
+  tag: tailscale
+  body: tailscale status
+  lang: bash
+- id: tailscale-serve
+  title: Tailscale serve status
+  tag: tailscale
+  body: tailscale serve status
+  lang: bash
+- id: disk-usage
+  title: Disk space usage
+  tag: disk
+  body: df -h
+  lang: bash
+- id: disk-sizes
+  title: Directory sizes
+  tag: disk
+  body: du -sh * | sort -h
+  lang: bash
+- id: htop
+  title: Process monitor
+  tag: system
+  body: htop
+  lang: bash
+- id: free-memory
+  title: Memory usage
+  tag: system
+  body: free -h
+  lang: bash
+- id: uptime
+  title: System uptime
+  tag: system
+  body: uptime
+  lang: bash

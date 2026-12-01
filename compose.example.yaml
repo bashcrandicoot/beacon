@@ -1,0 +1,37 @@
+services:
+  beacon:
+    build: .
+    image: beacon:local
+    container_name: beacon
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      BIND: 0.0.0.0
+      PORT: "4000"
+      # Passed through from .env or the shell when set there; see README.md.
+      BEACON_EDITORS:
+      BEACON_ALLOWED_HOSTS:
+      BEACON_RSS_ALLOW_PRIVATE:
+      # Optional extra listen ports, e.g. "3003" in addition to PORT.
+      BEACON_EXTRA_PORTS:
+    # Lets health checks reach services on the host. 127.0.0.1 is the container itself.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./config:/config
+      - ./www/icons:/www/icons:ro
+      # Optional read-only disk mounts for the dashboard
+      # - /path/to/media:/disk/media:ro
+      # - /path/to/backups:/disk/backups:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/healthz"]
+      interval: 1m
+      timeout: 5s
+      retries: 3

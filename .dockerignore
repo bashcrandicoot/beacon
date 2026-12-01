@@ -1,0 +1,11 @@
+# Allowlist: only what the Dockerfile copies, so tests, docs and .git stay out. Do not
+# re-include whole directories such as config/: that would also send the private
+# configuration, notes and backups to the builder.
+**
+!app/*.py
+!www/**
+!config/beacon.sample.yaml
+!config/snippets.sample.yaml
+**/__pycache__
+**/*.pyc
+**/.DS_Store

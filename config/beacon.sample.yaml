@@ -1,0 +1,178 @@
+site:
+  title: My Hub
+  host: example.tailnet.ts.net
+  accent: '#0A84FF'
+  background: icons/background.png
+  weather:
+    place: Cupertino
+    lat: 37.32
+    lon: -122.03
+    units: fahrenheit
+  timezone: America/Los_Angeles
+  disks: []
+theme:
+  preset: night-sky
+  mode: auto
+  wallpaper: ''
+  blur: true
+branding:
+  logo:
+    light: ''
+    dark: ''
+    height: 24
+    align: left
+widgets:
+- id: clock
+  type: clock
+  size: s
+  options: {}
+- id: weather
+  type: weather
+  size: s
+  options: {}
+- id: system
+  type: system
+  size: m
+  options: {}
+- id: status
+  type: status
+  size: m
+  options: {}
+- id: drive
+  type: drive
+  size: l
+  options:
+    source: /data/drive-health.json
+- id: downloads
+  type: downloads
+  size: l
+  options:
+    show: [sabnzbd, qbittorrent, sonarr, radarr, lidarr]
+sections:
+- id: watch
+  name: Watch & Listen
+  tab: home
+  style: apps
+  items:
+  - id: jellyfin
+    name: Jellyfin
+    desc: Movies & TV
+    href: http://${HOST}:8096
+    icon: icons/jellyfin.png
+    check: http://127.0.0.1:8096/health
+  - id: navidrome
+    name: Navidrome
+    desc: Music
+    href: http://${HOST}:4533
+    icon: icons/navidrome.png
+    check: http://127.0.0.1:4533/ping
+  - id: audiobookshelf
+    name: Audiobookshelf
+    desc: Audiobooks & podcasts
+    href: http://${HOST}:13378
+    icon: icons/audiobookshelf.png
+    check: http://127.0.0.1:13378/healthcheck
+- id: requests
+  name: Requests
+  tab: home
+  style: cards
+  items:
+  - id: jellyseerr
+    name: Jellyseerr
+    desc: Media requests
+    href: http://${HOST}:5055
+    icon: icons/jellyseerr.png
+    check: http://127.0.0.1:5055/api/v1/status
+- id: library
+  name: Library
+  tab: library
+  style: cards
+  items:
+  - id: sonarr
+    name: Sonarr
+    desc: TV automation
+    href: http://${HOST}:8989
+    icon: icons/sonarr.png
+    check: http://127.0.0.1:8989/ping
+  - id: radarr
+    name: Radarr
+    desc: Movie automation
+    href: http://${HOST}:7878
+    icon: icons/radarr.png
+    check: http://127.0.0.1:7878/ping
+  - id: lidarr
+    name: Lidarr
+    desc: Music automation
+    href: http://${HOST}:8686
+    icon: icons/lidarr.png
+    check: http://127.0.0.1:8686/ping
+  - id: prowlarr
+    name: Prowlarr
+    desc: Indexer management
+    href: http://${HOST}:9696
+    icon: icons/prowlarr.png
+    check: http://127.0.0.1:9696/ping
+- id: downloads
+  name: Downloads
+  tab: library
+  style: cards
+  items:
+  - id: qbittorrent
+    name: qBittorrent
+    desc: BitTorrent client
+    href: http://${HOST}:8081
+    icon: icons/qbittorrent.png
+    check: http://127.0.0.1:8081/
+  - id: sabnzbd
+    name: SABnzbd
+    desc: Usenet client
+    href: http://${HOST}:8080
+    icon: icons/sabnzbd.png
+    check: http://127.0.0.1:8080/
+  - id: metube
+    name: MeTube
+    desc: Video downloads
+    href: http://${HOST}:8082
+    icon: icons/metube.png
+    check: http://127.0.0.1:8082/
+- id: server
+  name: Server
+  tab: server
+  style: cards
+  items:
+  - id: portainer
+    name: Portainer
+    desc: Container management
+    href: https://${HOST}:9443
+    icon: icons/portainer.png
+    check: https://127.0.0.1:9443/api/system/status
+  - id: uptime-kuma
+    name: Uptime Kuma
+    desc: Uptime monitoring
+    href: http://${HOST}:3001
+    icon: icons/uptime-kuma.png
+    check: http://127.0.0.1:3001/
+  - id: scrutiny
+    name: Scrutiny
+    desc: Drive health
+    href: http://${HOST}:8083
+    icon: icons/scrutiny.png
+    check: http://127.0.0.1:8083/api/health
+  - id: ntfy
+    name: ntfy
+    desc: Push notifications
+    href: http://${HOST}:2586
+    icon: icons/ntfy.png
+    check: http://127.0.0.1:2586/v1/health
+  - id: jellystat
+    name: Jellystat
+    desc: Jellyfin statistics
+    href: http://${HOST}:3000
+    icon: icons/jellystat.png
+    check: http://127.0.0.1:3000/
+  - id: ollama
+    name: Ollama
+    desc: Local AI models
+    href: http://${HOST}:11434
+    icon: icons/ollama.png
+    check: http://127.0.0.1:11434/

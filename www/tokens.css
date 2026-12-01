@@ -1,0 +1,379 @@
+/* Beacon design tokens
+   1 Dec 2026
+   Paste into the dashboard and set data-theme on <html>.
+   Default theme is Night Sky.
+
+   Type is SF Pro / system-ui. Inter is an optional licensed fallback, not a requirement.
+   Weights named 400 / 510 / 590 / 700 map to Regular, Medium, Semibold, Bold
+   on SF Pro; use 400 / 500 / 600 / 700 when those faces are unavailable.
+*/
+
+/* -------------------------------------------------------------------------- */
+/* Shared scales (theme-independent)                                          */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", system-ui, sans-serif;
+  --font-display: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Type scale — sizes, weights, line-heights */
+  --text-caption: 11px;
+  --leading-caption: 14px;
+  --weight-caption: 510;
+
+  --text-footnote: 13px;
+  --leading-footnote: 18px;
+  --weight-footnote: 400;
+
+  --text-body: 15px;
+  --leading-body: 20px;
+  --weight-body: 400;
+
+  --text-callout: 16px;
+  --leading-callout: 21px;
+  --weight-callout: 400;
+
+  --text-headline: 17px;
+  --leading-headline: 22px;
+  --weight-headline: 590;
+
+  --text-title-3: 20px;
+  --leading-title-3: 25px;
+  --weight-title-3: 590;
+
+  --text-title-2: 22px;
+  --leading-title-2: 28px;
+  --weight-title-2: 590;
+
+  --text-title-1: 28px;
+  --leading-title-1: 34px;
+  --weight-title-1: 700;
+
+  --text-large-title: 34px;
+  --leading-large-title: 41px;
+  --weight-large-title: 700;
+
+  --text-metric: 40px;
+  --text-metric-sm: 32px;
+  --leading-metric-sm: 36px;
+  --leading-metric: 44px;
+  --weight-metric: 590;
+
+  --text-clock: 48px;
+  --leading-clock: 52px;
+  --weight-clock: 590;
+
+  --tracking-tight: -0.022em;
+  --tracking-normal: 0;
+  --tracking-label: 0.06em;
+
+  --font-feature-metric: "tnum" 1, "ss01" 0;
+
+  /* Spacing — 4px base */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Grid */
+  --grid-gutter: 16px;
+  --grid-gutter-mobile: 12px;
+  --grid-margin: 32px;
+  --grid-margin-mobile: 16px;
+  --grid-margin-wide: 48px;
+  --grid-cols-mobile: 2;
+  --grid-cols-tablet: 4;
+  --grid-cols-desktop: 6;
+  --tile-unit: 160px; /* preferred 1×1; fluid layouts may shrink to 140px min */
+  --tile-min: 140px;
+
+  /* Radii — generous, macOS-like */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 22px;
+  --radius-tile: 20px;
+  --radius-widget: 22px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* Icons and status */
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 24px;
+  --icon-lg: 32px;
+  --icon-xl: 40px;
+  --dot-size: 8px;
+  --dot-size-sm: 6px;
+
+  /* Logo slot */
+  --logo-mark: 32px;
+  --logo-mark-sm: 24px;
+  --logo-mark-lg: 40px;
+  --logo-well: 40px;
+  --logo-safe: 4px;
+  --logo-wordmark-h: 28px;
+  --logo-lockup-max: 200px;
+  --logo-radius: 10px;
+
+  /* Header and chrome */
+  --header-height: 64px;
+  --header-height-mobile: 56px;
+  --tap-min: 44px;
+  --done-bar-height: 56px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-fast: 120ms;
+  --duration-med: 200ms;
+  --duration-slow: 320ms;
+
+  /* Blur */
+  --surface-blur: 24px;
+  --surface-saturate: 140%;
+  --header-blur: 28px;
+
+  /* Breakpoints (for documentation / JS; CSS uses the same values in queries) */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1440px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Night Sky — default                                                        */
+/* Deep navy-to-indigo night (Night Horizon) + Amber Pulse accent #FFC24A.    */
+/* -------------------------------------------------------------------------- */
+
+:root,
+[data-theme="night-sky"] {
+  color-scheme: dark;
+  --bg: #07070C;
+  --bg-mid: #0B0C14;
+  --bg-deep: #12121C;
+  --surface: #161824;
+  --surface-2: #1E2032;
+  --surface-translucent: rgba(22, 24, 36, 0.82);
+  --surface-2-translucent: rgba(30, 32, 50, 0.98);
+  --border: rgba(243, 241, 234, 0.12);
+  --border-strong: rgba(243, 241, 234, 0.22);
+  --text: #F3F1EA;
+  --text-muted: #9A9CAE;
+  --accent: #FFC24A;
+  --accent-strong: #FF8A1F;
+  --accent-soft: rgba(255, 194, 74, 0.16);
+  --accent-ink: #120E0A;
+  --ok: #32D74B;
+  --ok-text: #32D74B;
+  --warn: #FFB340;
+  --warn-text: #FFB340;
+  --error: #FF6961;
+  --error-text: #FF6961;
+  --glow-horizon: rgba(255, 138, 31, 0.18);
+  --glow-sky: rgba(62, 72, 130, 0.28);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.46);
+  --shadow-pressed: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --hairline: 1px solid var(--border);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Daylight — light, macOS-native                                             */
+/* Accent is an AA-safe system blue (not #007AFF, which fails 4.5:1 as text). */
+/* Status colours are deepened so dots and labels both pass on light surfaces.*/
+/* -------------------------------------------------------------------------- */
+
+[data-theme="daylight"] {
+  color-scheme: light;
+  --bg: #F2F2F7;
+  --bg-mid: #EDEDF2;
+  --bg-deep: #E8E8ED;
+  --surface: #FFFFFF;
+  --surface-2: #E8E8ED;
+  --surface-translucent: rgba(255, 255, 255, 0.82);
+  --surface-2-translucent: rgba(232, 232, 237, 0.98);
+  --border: rgba(28, 28, 30, 0.12);
+  --border-strong: rgba(28, 28, 30, 0.22);
+  --text: #1C1C1E;
+  --text-muted: #5A5A5E;
+  --accent: #0B57D0;
+  --accent-strong: #0846A8;
+  --accent-soft: rgba(11, 87, 208, 0.12);
+  --accent-ink: #FFFFFF;
+  --ok: #0C6D31;
+  --ok-text: #0C6D31;
+  --warn: #8A4B00;
+  --warn-text: #8A4B00;
+  --error: #B42318;
+  --error-text: #B42318;
+  --glow-horizon: rgba(11, 87, 208, 0.08);
+  --glow-sky: rgba(255, 255, 255, 0.8);
+  --shadow: 0 1px 2px rgba(28, 28, 30, 0.06), 0 8px 24px rgba(28, 28, 30, 0.08);
+  --shadow-hover: 0 2px 4px rgba(28, 28, 30, 0.08), 0 12px 28px rgba(28, 28, 30, 0.12);
+  --shadow-pressed: 0 1px 3px rgba(28, 28, 30, 0.10);
+  --hairline: 1px solid var(--border);
+  --surface-saturate: 180%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Graphite — dark neutral, system blue accent                                */
+/* -------------------------------------------------------------------------- */
+
+[data-theme="graphite"] {
+  color-scheme: dark;
+  --bg: #1C1C1E;
+  --bg-mid: #242426;
+  --bg-deep: #2C2C2E;
+  --surface: #2C2C2E;
+  --surface-2: #3A3A3C;
+  --surface-translucent: rgba(44, 44, 46, 0.82);
+  --surface-2-translucent: rgba(58, 58, 60, 0.98);
+  --border: rgba(245, 245, 247, 0.12);
+  --border-strong: rgba(245, 245, 247, 0.22);
+  --text: #F5F5F7;
+  --text-muted: #B5B5BC;
+  --accent: #5AAFFF;
+  --accent-strong: #0A84FF;
+  --accent-soft: rgba(90, 175, 255, 0.16);
+  --accent-ink: #1C1C1E;
+  --ok: #32D74B;
+  --ok-text: #32D74B;
+  --warn: #FFB340;
+  --warn-text: #FFB340;
+  --error: #FF8A80;
+  --error-text: #FF8A80;
+  --glow-horizon: rgba(90, 175, 255, 0.10);
+  --glow-sky: rgba(255, 255, 255, 0.04);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.40);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --shadow-pressed: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --hairline: 1px solid var(--border);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Aurora — teal / dusk, from the Aurora Mesh brand colours                   */
+/* -------------------------------------------------------------------------- */
+
+[data-theme="aurora"] {
+  color-scheme: dark;
+  --bg: #0A1214;
+  --bg-mid: #0E181C;
+  --bg-deep: #142024;
+  --surface: #142024;
+  --surface-2: #1A2A30;
+  --surface-translucent: rgba(20, 32, 36, 0.82);
+  --surface-2-translucent: rgba(26, 42, 48, 0.98);
+  --border: rgba(244, 241, 232, 0.12);
+  --border-strong: rgba(244, 241, 232, 0.22);
+  --text: #F4F1E8;
+  --text-muted: #99A8AA;
+  --accent: #2AD4C4;
+  --accent-strong: #14B8A6;
+  --accent-soft: rgba(42, 212, 196, 0.16);
+  --accent-ink: #0A1214;
+  --ok: #3DDC82;
+  --ok-text: #3DDC82;
+  --warn: #FFB340;
+  --warn-text: #FFB340;
+  --error: #FF6961;
+  --error-text: #FF6961;
+  --glow-horizon: rgba(42, 212, 196, 0.16);
+  --glow-sky: rgba(94, 72, 150, 0.22);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.40);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --shadow-pressed: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --hairline: 1px solid var(--border);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Ember — amber-forward, built from the Amber Pulse logo tile                */
+/* -------------------------------------------------------------------------- */
+
+[data-theme="ember"] {
+  color-scheme: dark;
+  --bg: #120E0A;
+  --bg-mid: #1A140E;
+  --bg-deep: #221C16;
+  --surface: #221C16;
+  --surface-2: #2A2219;
+  --surface-translucent: rgba(34, 28, 22, 0.82);
+  --surface-2-translucent: rgba(42, 34, 25, 0.98);
+  --border: rgba(255, 246, 232, 0.12);
+  --border-strong: rgba(255, 246, 232, 0.22);
+  --text: #FFF6E8;
+  --text-muted: #AA9E94;
+  --accent: #FFC24A;
+  --accent-strong: #FF8A1F;
+  --accent-soft: rgba(255, 194, 74, 0.16);
+  --accent-ink: #120E0A;
+  --ok: #32D74B;
+  --ok-text: #32D74B;
+  --warn: #FFB340;
+  --warn-text: #FFB340;
+  --error: #FF6961;
+  --error-text: #FF6961;
+  --glow-horizon: rgba(255, 138, 31, 0.22);
+  --glow-sky: rgba(255, 210, 94, 0.10);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.52);
+  --shadow-pressed: 0 2px 8px rgba(0, 0, 0, 0.34);
+  --hairline: 1px solid var(--border);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Mono — black-and-white title-card register                                 */
+/* Status is grayscale; always pair with an icon and a text label.            */
+/* -------------------------------------------------------------------------- */
+
+[data-theme="mono"] {
+  color-scheme: dark;
+  --bg: #0E0E11;
+  --bg-mid: #121216;
+  --bg-deep: #16161A;
+  --surface: #16161A;
+  --surface-2: #1C1C22;
+  --surface-translucent: rgba(22, 22, 26, 0.82);
+  --surface-2-translucent: rgba(28, 28, 34, 0.98);
+  --border: rgba(245, 245, 245, 0.14);
+  --border-strong: rgba(245, 245, 245, 0.28);
+  --text: #F5F5F5;
+  --text-muted: #99999F;
+  --accent: #F5F5F5;
+  --accent-strong: #FFFFFF;
+  --accent-soft: rgba(245, 245, 245, 0.10);
+  --accent-ink: #0E0E11;
+  --ok: #F5F5F5;
+  --ok-text: #F5F5F5;
+  --warn: #C8C8C8;
+  --warn-text: #C8C8C8;
+  --error: #F5F5F5;
+  --error-text: #F5F5F5;
+  --glow-horizon: rgba(245, 245, 245, 0.06);
+  --glow-sky: rgba(245, 245, 245, 0.04);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.50);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.58);
+  --shadow-pressed: 0 2px 8px rgba(0, 0, 0, 0.40);
+  --hairline: 1px solid var(--border);
+}
+
+/* Reduced motion: callers should disable jiggle and short-circuit transitions */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-med: 0ms;
+    --duration-slow: 0ms;
+  }
+}

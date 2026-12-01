@@ -1,0 +1,28 @@
+# Private data. See config/*.sample.yaml for examples.
+/config/beacon.yaml
+/config/snippets.yaml
+/config/backups/
+/config/branding/
+# Temporary files of an interrupted save
+/config/tmp*
+
+# Local overrides. Personal icons can be listed in .git/info/exclude.
+/compose.yaml
+.env
+.env.*
+
+# Exports saved into the checkout
+/beacon.yaml
+/beacon.json
+/snippets.yaml
+/snippets.json
+/config/beacon.json
+/config/snippets.json
+/exports/
+
+__pycache__/
+*.pyc
+.DS_Store
+/data/
+/app/downloads_local.py
+/app/servicestats_local.py
